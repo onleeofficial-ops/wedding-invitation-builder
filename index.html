@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3ede7" />
+  <title>모바일 청첩장 셀프메이드</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">SELF-MADE MOBILE INVITATION</p>
+      <h1>모바일 청첩장 만들기</h1>
+      <p class="header-description">왼쪽에서 수정하면 오른쪽 휴대폰 화면에 바로 반영됩니다.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="button secondary" id="resetButton">초기화</button>
+      <button type="button" class="button primary" id="downloadButton">완성본 HTML 다운로드</button>
+    </div>
+  </header>
+
+  <main class="builder-layout">
+    <section class="editor-panel" aria-label="청첩장 편집 영역">
+      <div class="editor-intro">
+        <strong>편집 영역</strong>
+        <span id="saveStatus">자동 저장 준비됨</span>
+      </div>
+
+      <details class="editor-card" open>
+        <summary>1. 기본 디자인</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>폰트</span>
+            <select id="fontFamily">
+              <option value="serif">고전 명조체</option>
+              <option value="sans">깔끔한 고딕체</option>
+              <option value="rounded">부드러운 둥근체</option>
+              <option value="handwriting">손글씨 느낌</option>
+              <option value="modern">모던 영문 혼합체</option>
+            </select>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>배경색</span>
+              <input type="color" id="backgroundColor" value="#f6f0ea" />
+            </label>
+            <label class="field">
+              <span>포인트색</span>
+              <input type="color" id="accentColor" value="#8b6658" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>종이 질감</span>
+            <select id="texture">
+              <option value="clean">깨끗한 종이</option>
+              <option value="grain">잔잔한 종이결</option>
+              <option value="linen">린넨 직물결</option>
+            </select>
+          </label>
+        </div>
+      </details>
+
+      <details class="editor-card" open>
+        <summary>2. 메인 화면</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>메인 사진</span>
+            <input type="file" id="mainImage" accept="image/*" />
+            <small>휴대폰 사진첩에서도 선택할 수 있습니다.</small>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>신랑 이름</span>
+              <input type="text" id="groomName" value="김민준" maxlength="20" />
+            </label>
+            <label class="field">
+              <span>신부 이름</span>
+              <input type="text" id="brideName" value="이서연" maxlength="20" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>메인 문구</span>
+            <input type="text" id="heroMessage" value="우리, 결혼합니다" maxlength="40" />
+          </label>
+
+          <label class="field">
+            <span>예식 날짜</span>
+            <input type="datetime-local" id="weddingDate" value="2026-10-17T13:00" />
+          </label>
+
+          <label class="field">
+            <span>예식장</span>
+            <input type="text" id="venueName" value="아름다운 웨딩홀 3층 그랜드홀" maxlength="80" />
+          </label>
+        </div>
+      </details>
+
+      <details class="editor-card" open>
+        <summary>3. 초대의 글</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>섹션 제목</span>
+            <input type="text" id="invitationTitle" value="소중한 분들을 초대합니다" maxlength="50" />
+          </label>
+
+          <label class="field">
+            <span>초대 문구</span>
+            <textarea id="invitationText" rows="7" maxlength="500">서로가 마주 보며 다져온 사랑을
+이제 함께 한곳을 바라보며 걸어가고자 합니다.
+
+저희 두 사람이 사랑의 이름으로
+지켜나갈 수 있도록 앞날을 축복해 주세요.</textarea>
+          </label>
+        </div>
+      </details>
+
+      <details class="editor-card">
+        <summary>4. 혼주 및 연락처</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>신랑 측 소개</span>
+            <input type="text" id="groomFamily" value="김영수 · 박미영의 아들 민준" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>신부 측 소개</span>
+            <input type="text" id="brideFamily" value="이정호 · 최수진의 딸 서연" maxlength="60" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>신랑 연락처</span>
+              <input type="tel" id="groomPhone" value="010-1234-5678" maxlength="20" />
+            </label>
+            <label class="field">
+              <span>신부 연락처</span>
+              <input type="tel" id="bridePhone" value="010-9876-5432" maxlength="20" />
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <details class="editor-card">
+        <summary>5. 예식 안내 및 오시는 길</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>주소</span>
+            <input type="text" id="venueAddress" value="서울특별시 강남구 테헤란로 123" maxlength="100" />
+          </label>
+
+          <label class="field">
+            <span>교통 안내</span>
+            <textarea id="transportText" rows="5" maxlength="400">지하철 2호선 역삼역 3번 출구에서 도보 5분
+버스 146, 341, 360번 이용
+주차는 웨딩홀 지하주차장을 이용해 주세요.</textarea>
+          </label>
+
+          <label class="field">
+            <span>지도 링크</span>
+            <input type="url" id="mapLink" value="https://map.kakao.com/" placeholder="https://..." />
+          </label>
+        </div>
+      </details>
+
+      <details class="editor-card">
+        <summary>6. 사진 갤러리</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>갤러리 사진 추가</span>
+            <input type="file" id="galleryImages" accept="image/*" multiple />
+            <small>여러 장을 한 번에 선택할 수 있습니다.</small>
+          </label>
+          <button type="button" class="button secondary full" id="clearGalleryButton">갤러리 전체 삭제</button>
+        </div>
+      </details>
+
+      <details class="editor-card">
+        <summary>7. 마음 전하실 곳</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>안내 제목</span>
+            <input type="text" id="accountTitle" value="마음 전하실 곳" maxlength="40" />
+          </label>
+          <label class="field">
+            <span>신랑 측 계좌</span>
+            <input type="text" id="groomAccount" value="카카오뱅크 3333-01-1234567 김민준" maxlength="80" />
+          </label>
+          <label class="field">
+            <span>신부 측 계좌</span>
+            <input type="text" id="brideAccount" value="카카오뱅크 3333-02-7654321 이서연" maxlength="80" />
+          </label>
+        </div>
+      </details>
+
+      <details class="editor-card">
+        <summary>8. 마지막 문구</summary>
+        <div class="card-content">
+          <label class="field">
+            <span>감사 문구</span>
+            <textarea id="closingText" rows="4" maxlength="300">귀한 걸음으로 축복해 주시는 모든 분께
+진심으로 감사드립니다.</textarea>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="preview-panel" aria-label="모바일 청첩장 미리보기">
+      <div class="preview-toolbar">
+        <span>실시간 미리보기</span>
+        <button type="button" id="scrollTopButton" class="text-button">맨 위로</button>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-speaker" aria-hidden="true"></div>
+        <div class="phone-screen" id="phoneScreen">
+          <article class="invitation texture-clean" id="invitationPreview">
+            <section class="hero-section">
+              <div class="hero-image-wrap">
+                <div class="hero-placeholder" id="heroPlaceholder">
+                  <span>MAIN PHOTO</span>
+                  <small>메인 사진을 추가해 주세요</small>
+                </div>
+                <img id="previewMainImage" alt="신랑 신부 메인 사진" hidden />
+              </div>
+
+              <div class="hero-overlay">
+                <p class="hero-message" id="previewHeroMessage">우리, 결혼합니다</p>
+                <h2>
+                  <span id="previewGroomName">김민준</span>
+                  <span class="ampersand">&amp;</span>
+                  <span id="previewBrideName">이서연</span>
+                </h2>
+                <p class="hero-date" id="previewWeddingDate"></p>
+                <p class="hero-venue" id="previewVenueName"></p>
+              </div>
+            </section>
+
+            <section class="invitation-section content-section">
+              <p class="section-kicker">INVITATION</p>
+              <h3 id="previewInvitationTitle"></h3>
+              <p class="multiline" id="previewInvitationText"></p>
+              <div class="family-lines">
+                <p id="previewGroomFamily"></p>
+                <p id="previewBrideFamily"></p>
+              </div>
+            </section>
+
+            <section class="content-section schedule-section">
+              <p class="section-kicker">WEDDING DAY</p>
+              <h3>예식 안내</h3>
+              <div class="date-card">
+                <strong id="previewDateLarge"></strong>
+                <span id="previewTimeLarge"></span>
+                <span id="previewVenueLarge"></span>
+              </div>
+            </section>
+
+            <section class="content-section gallery-section" id="gallerySection" hidden>
+              <p class="section-kicker">GALLERY</p>
+              <h3>우리의 순간</h3>
+              <div class="gallery-grid" id="previewGallery"></div>
+            </section>
+
+            <section class="content-section contact-section">
+              <p class="section-kicker">CONTACT</p>
+              <h3>연락하기</h3>
+              <div class="contact-grid">
+                <a id="groomCallLink" class="contact-button" href="tel:010-1234-5678">
+                  <span>신랑에게</span>
+                  <strong id="previewGroomPhone"></strong>
+                </a>
+                <a id="brideCallLink" class="contact-button" href="tel:010-9876-5432">
+                  <span>신부에게</span>
+                  <strong id="previewBridePhone"></strong>
+                </a>
+              </div>
+            </section>
+
+            <section class="content-section location-section">
+              <p class="section-kicker">LOCATION</p>
+              <h3>오시는 길</h3>
+              <p class="venue-emphasis" id="previewVenueLocation"></p>
+              <p id="previewVenueAddress"></p>
+              <p class="multiline transport" id="previewTransportText"></p>
+              <a id="previewMapLink" class="map-button" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer">지도에서 보기</a>
+            </section>
+
+            <section class="content-section account-section">
+              <p class="section-kicker">FOR YOUR HEART</p>
+              <h3 id="previewAccountTitle"></h3>
+              <div class="account-list">
+                <button type="button" class="account-item" data-copy-target="previewGroomAccount">
+                  <span>신랑 측</span>
+                  <strong id="previewGroomAccount"></strong>
+                  <small>눌러서 복사</small>
+                </button>
+                <button type="button" class="account-item" data-copy-target="previewBrideAccount">
+                  <span>신부 측</span>
+                  <strong id="previewBrideAccount"></strong>
+                  <small>눌러서 복사</small>
+                </button>
+              </div>
+            </section>
+
+            <section class="closing-section">
+              <p class="multiline" id="previewClosingText"></p>
+              <div class="closing-names">
+                <span id="previewClosingGroom"></span>
+                <span>&amp;</span>
+                <span id="previewClosingBride"></span>
+              </div>
+            </section>
+          </article>
+        </div>
+        <div class="phone-home-indicator" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
